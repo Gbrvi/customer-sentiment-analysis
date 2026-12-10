@@ -76,7 +76,12 @@ review_nota_5['review_text'].sample(5)
 df_nlp = df[['review_text', 'overall_rating']].copy()
 # %%
 
+# Adiconar NAN para strings vazias
 df_nlp = df_nlp.replace(r'^\s*$', np.nan, regex=True).dropna()
+
+# Remover avalicao 3
+df_nlp = df_nlp[df_nlp['overall_rating'] != 3].copy()
+
 # %%
 sentiment = {
     1: 0,
@@ -113,3 +118,24 @@ plt.ylabel('Quantidade de avaliações')
 plt.title('Distribuição das classes de sentimento')
 plt.show()
 # %%
+# Investigar conflitos de classes
+# Textos iguais com sentimento diferente
+
+sentimento_diferente = df_nlp.groupby('review_text')['sentiment'].nunique()
+
+conflito_sentimento = sentimento_diferente[sentimento_diferente > 1]
+
+df_nlp[df_nlp['review_text'].isin(conflito_sentimento.index)]
+# %% CRIANDO VARIAVEIS DE CONTAGEM DE PALAVRAS
+
+df_nlp['char_count'] = df_nlp['review_text'].str.len()
+
+df_nlp['word_count'] = df_nlp['review_text'].str.split().str.len()
+
+df_nlp['avg_word_count'] = df_nlp['review_text'].str.split(" ").apply(
+    lambda x: 
+)
+
+df_nlp['unique_word_count'] = df_nlp['review_text'].str.split(" ").apply(lambda x: len(set(x)))
+
+df_nlp
