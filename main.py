@@ -132,10 +132,33 @@ df_nlp['char_count'] = df_nlp['review_text'].str.len()
 
 df_nlp['word_count'] = df_nlp['review_text'].str.split().str.len()
 
-df_nlp['avg_word_count'] = df_nlp['review_text'].str.split(" ").apply(
-    lambda x: 
+df_nlp['avg_word_lenght'] = df_nlp['review_text'].str.split().apply(
+    lambda x: sum(len(palavra) for palavra in x)/len(x)
 )
 
-df_nlp['unique_word_count'] = df_nlp['review_text'].str.split(" ").apply(lambda x: len(set(x)))
+df_nlp['unique_word_count'] = df_nlp['review_text'].str.split(" ").apply(
+    lambda x: len(set(x)))
 
 df_nlp
+# %%
+# Analise Estatistica Textual
+
+df_nlp.groupby('sentiment')['word_count'].agg(
+    ['mean', 'median', 'std', 'skew']
+)
+# %%
+plt.xticks([0, 1], ['Negativo', 'Positivo'])
+sns.histplot(df_nlp, x='sentiment', y='word_count', bins=15, kde=True)
+plt.title("Sentimento X Word Count")
+plt.xlabel("Sentiment")
+plt.ylabel("Word count")
+plt.show()
+
+# %% BOXPLOT 
+plt.xticks([0, 1], ['Negativo', 'Positivo'])
+sns.boxplot(df_nlp, x='sentiment', y='word_count')
+plt.title("Sentimento X Word Count")
+plt.xlabel("Sentiment")
+plt.ylabel("Word count")
+plt.show()
+
